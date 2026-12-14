@@ -36,11 +36,6 @@ class UserFactory extends Factory
         ];
     }
 
-    public function notes(): HasMany
-    {
-        return $this->hasMany(Note::class);
-    }
-
     /**
      * Indicate that the model's email address should be unverified.
      */
