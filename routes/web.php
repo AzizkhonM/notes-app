@@ -6,6 +6,10 @@ Route::inertia('/', 'welcome')->name('home');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::inertia('dashboard', 'dashboard')->name('dashboard');
+    Route::get('notes', [\App\Http\Controllers\NoteController::class, 'index'])->name('notes.index');
+    Route::post('notes', [\App\Http\Controllers\NoteController::class, 'store'])->name('notes.store');
+    Route::put('notes/{note}', [\App\Http\Controllers\NoteController::class, 'update'])->name('notes.update');
+    Route::delete('notes/{note}', [\App\Http\Controllers\NoteController::class, 'destroy'])->name('notes.destroy');
 });
 
-require __DIR__.'/settings.php';
+require __DIR__ . '/settings.php';
